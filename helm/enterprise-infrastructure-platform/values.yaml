@@ -1,0 +1,32 @@
+replicaCount: 2
+
+image:
+  repository: ikechukwegbo/enterprise-infrastructure-platform
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: LoadBalancer
+  port: 80
+
+ingress:
+  enabled: false
+  className: nginx
+  host: app.example.com
+  tls:
+    enabled: false
+    clusterIssuer: letsencrypt-prod
+
+resources:
+  limits:
+    cpu: 250m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
