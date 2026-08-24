@@ -46,7 +46,7 @@ jobs:
 
       - name: Deploy development manifest
         env:
-          DOCKER_IMAGE: ${{ secrets.DOCKER_USERNAME }}/enterprise-infrastructure-platform:${{ steps.release.outputs.tag }}
+          DOCKER_IMAGE: ghcr.io/${{ github.repository }}:${{ steps.release.outputs.tag }}
         run: |
           envsubst < k8s/deployment.yaml | kubectl apply -f -
 
