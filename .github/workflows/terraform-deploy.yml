@@ -39,6 +39,7 @@ jobs:
   terraform:
     name: Validate and deploy ${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'production') || 'staging' }}
     runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'production') || 'staging' }}
     strategy:
       fail-fast: false
       matrix:
@@ -84,11 +85,11 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && matrix.environment == github.event.inputs.environment)
         working-directory: ${{ env.TF_WORKING_DIR }}
         run: terraform plan -input=false -out=tfplan
 
       - name: Terraform Apply
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && matrix.environment == 'production'
+        if: (github.ref == 'refs/heads/main' && github.event_name == 'push' && matrix.environment == 'production') || (github.event_name == 'workflow_dispatch' && matrix.environment == github.event.inputs.environment)
         working-directory: ${{ env.TF_WORKING_DIR }}
         run: terraform apply -input=false -auto-approve tfplan
