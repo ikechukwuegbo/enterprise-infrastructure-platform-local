@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        environment: [dev, staging, production]
+        environment: [staging, production]
 
     defaults:
       run:
