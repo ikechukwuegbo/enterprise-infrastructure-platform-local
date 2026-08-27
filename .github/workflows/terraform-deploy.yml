@@ -39,7 +39,7 @@ jobs:
   terraform:
     name: Validate and deploy ${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'production') || 'staging' }}
     runs-on: ubuntu-latest
-    environment: ${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'production') || 'staging' }}
+    environment: ${{ matrix.environment }}
     strategy:
       fail-fast: false
       matrix:
